@@ -1,0 +1,1 @@
+{"name": "wallet", "mounts": {"std": "/work/antt/lib", "native": "/work/antt/lib/native"}, "native-extensions": ["nat"]}

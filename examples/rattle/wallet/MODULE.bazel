@@ -1,0 +1,5 @@
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "../rattle-upstream/rattle",  # a checkout of the pinned commit, with build/rattle bootstrapped
+)

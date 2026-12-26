@@ -1,0 +1,17 @@
+// ClynzVen teaching example. NOT YET BUILT: no x86-64 Linux machine was available (see ../../README.md).
+#![targets("x86_64-linux")]
+
+#[total]
+fn withdraw(balance: u32, amount: u32) -> u32
+    requires { amount ≤ balance }
+    ensures { result + amount ≡ balance }
+{
+    balance - amount
+}
+
+#[total]
+fn main() -> u8
+    ensures { result ≡ 30 }
+{
+    withdraw(50, 20) as u8
+}

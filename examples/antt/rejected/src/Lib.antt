@@ -1,0 +1,20 @@
+-- ClynzVen teaching example. AnTT must refuse every theorem in this file.
+
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from std.Path use ◌≡◌
+
+pub withdraw : ℕ → ℕ → ℕ
+withdraw balance amount = balance - amount
+
+-- The precondition is missing.
+pub no_precondition : (balance amount : ℕ) → withdraw balance amount + amount ≡ balance
+unfolding withdraw
+no_precondition balance amount = omega
+
+pub lose_everything : ℕ → ℕ → ℕ
+lose_everything balance amount = 0
+
+-- The strong claim catches the wrong function.
+pub strong_claim : (balance amount : ℕ) → amount ≤ balance → lose_everything balance amount + amount ≡ balance
+unfolding lose_everything
+strong_claim balance amount enough = omega enough
